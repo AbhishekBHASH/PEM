@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEM Hospitality | Professional Event & Guest Management Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles and Variables */
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2d4a7c;
+            --secondary: #d4af37;
+            --secondary-light: #e6c86e;
+            --accent: #c41e3a;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--light);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--primary-light);
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--secondary);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-light);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-light);
+            color: var(--dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0;
+            line-height: 1.2;
+            color: var(--primary);
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li a.active {
+            color: var(--primary);
+        }
+
+        nav ul li a.active:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background-color: var(--secondary);
+            bottom: -5px;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(26, 54, 93, 0.9)), url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 180px 0 100px;
+            margin-top: 96px;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 35px 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+
+        .service-icon i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 0;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text {
+            padding-right: 20px;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .highlight-item {
+            background-color: rgba(212, 175, 55, 0.05);
+            padding: 25px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .highlight-item:hover {
+            transform: translateY(-5px);
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        .highlight-item i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .highlight-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .about-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: flex-start;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-icon {
+            background-color: rgba(26, 54, 93, 0.1);
+            color: var(--primary);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .contact-icon i {
+            font-size: 1.8rem;
+        }
+
+        .contact-details h3 {
+            margin-bottom: 10px;
+        }
+
+        .contact-form-container {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Pages */
+        .page-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 140px 0 80px;
+            margin-top: 96px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .page-content {
+            padding: 80px 0;
+        }
+
+        .page-content h2 {
+            text-align: left;
+            margin: 50px 0 25px;
+        }
+
+        .page-content h2:after {
+            left: 0;
+            transform: none;
+        }
+
+        .page-content h3 {
+            margin: 35px 0 15px;
+            color: var(--primary-light);
+        }
+
+        .page-content ul, .page-content ol {
+            margin-left: 25px;
+            margin-bottom: 25px;
+        }
+
+        .page-content li {
+            margin-bottom: 10px;
+        }
+
+        .page-content blockquote {
+            border-left: 4px solid var(--secondary);
+            padding-left: 20px;
+            margin: 30px 0;
+            font-style: italic;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .content-box {
+            background-color: var(--white);
+            padding: 50px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            color: var(--white);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .footer-column p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .footer-links ul li a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            color: var(--dark);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        .copyright a {
+            color: var(--secondary);
+        }
+
+        /* Map */
+        .map-container {
+            margin-top: 50px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            display: block;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: rgba(26, 54, 93, 0.03);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial-item {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin: 0 15px;
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 25px;
+            color: var(--gray);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: var(--light-gray);
+        }
+
+        .author-info h4 {
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .author-info p {
+            margin-bottom: 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .about-text {
+                padding-right: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px 0;
+            }
+            
+            .logo {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 20px;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 0 0 15px 0;
+            }
+            
+            nav ul li a.active:after {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-form-container {
+                padding: 30px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .page-header {
+                padding: 120px 0 60px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .content-box {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .contact-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-icon {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .content-box {
+                padding: 25px;
+            }
+            
+            .logo-img {
+                height: 50px;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">
+                    <!-- PEM Logo Placeholder -->
+                    <div style="background-color: var(--primary); color: white; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem; border-radius: 8px;">
+                        PEM
+                    </div>
+                </div>
+                <div class="logo-text">
+                    <h1>PEM <span>Hospitality</span></h1>
+                    <p>Professional Event & Guest Management</p>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms & Conditions</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Elevating Guest Experiences Through Precision Hospitality</h1>
+                <p>PEM Hospitality specializes in seamless event coordination, guest management, and VIP services for luxury weddings, corporate gatherings, and high-profile events across Delhi and beyond.</p>
+                <div class="hero-btns">
+                    <a href="#services" class="btn">Our Services</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Hospitality Services</h2>
+                    <p>Comprehensive guest and event management solutions designed to ensure flawless execution and exceptional experiences.</p>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>RSVP Management</h3>
+                        <p>Comprehensive guest response tracking, confirmation follow-ups, and attendance coordination for seamless event planning.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3>Shadow Services</h3>
+                        <p>Discreet personal assistants and security shadows for VIP guests, ensuring privacy and immediate assistance.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-sign-in-alt"></i>
+                        </div>
+                        <h3>Check-In Management</h3>
+                        <p>Streamlined guest arrival processes, registration coordination, and welcome services for hotels and events.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <h3>Hamper Placement</h3>
+                        <p>Thoughtful arrangement and delivery of welcome amenities, corporate gifts, and special occasion hampers.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-suitcase-rolling"></i>
+                        </div>
+                        <h3>Luggage Management</h3>
+                        <p>Professional handling, transfer, and storage of guest luggage at events, hotels, and transit points.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-truck-loading"></i>
+                        </div>
+                        <h3>Logistics Management</h3>
+                        <p>End-to-end coordination of event logistics, transportation, and operational flow management.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>About PEM Hospitality</h2>
+                    <p>Delivering excellence in guest management and event hospitality through experience, precision, and attention to detail.</p>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Our Commitment to Hospitality Excellence</h3>
+                        <p>At PEM Hospitality, we are a dedicated team of hospitality professionals committed to delivering seamless, thoughtful, and personalized guest experiences. With a strong foundation in event hospitality and hotel coordination, we specialize in managing every detail that makes guests feel welcomed, comfortable, and cared for.</p>
+                        <p>Our team brings together experienced professionals who understand the importance of precision, discretion, and service excellence—especially for high-profile events, luxury weddings, corporate gatherings, and VIP movements. From arrivals and departures to internal guest coordination, room amenities, and on-ground assistance, we ensure smooth operations at every touchpoint.</p>
+                        
+                        <div class="about-highlights">
+                            <div class="highlight-item">
+                                <i class="fas fa-award"></i>
+                                <h4>Professional Excellence</h4>
+                                <p>Trained hospitality specialists</p>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-eye"></i>
+                                <h4>Attention to Detail</h4>
+                                <p>Meticulous event coordination</p>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-handshake"></i>
+                                <h4>Personalized Service</h4>
+                                <p>Customized guest experiences</p>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-clock"></i>
+                                <h4>24/7 Availability</h4>
+                                <p>Round-the-clock support</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="PEM Hospitality Team">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Client Testimonials</h2>
+                    <p>What our clients say about our hospitality services</p>
+                </div>
+                
+                <div class="testimonial-slider">
+                    <div class="testimonial-item">
+                        <div class="testimonial-text">
+                            "PEM Hospitality managed our corporate conference with exceptional professionalism. Their attention to detail in guest coordination and logistics was outstanding."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user" style="font-size: 2rem; color: var(--gray); line-height: 60px; text-align: center; width: 100%;"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Rajesh Mehta</h4>
+                                <p>Corporate Events Director</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Contact Us</h2>
+                    <p>Get in touch with our hospitality team to discuss your event or guest management needs.</p>
+                </div>
+                
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Our Office Address</h3>
+                                <p>SECOND FLOOR, 4420/21 GALI LOTAN JAT,<br>
+                                PAHARI DHIRAJ, North Delhi,<br>
+                                Delhi, 110006</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Phone Number</h3>
+                                <p><a href="tel:8800985610">+91 88009 85610</a></p>
+                                <p>Monday to Sunday, 8:00 AM to 10:00 PM</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Email Address</h3>
+                                <p><a href="mailto:info.professionalevents@gmail.com">info.professionalevents@gmail.com</a></p>
+                                <p>We respond within 24 hours</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-container">
+                        <h3>Send Us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Your Name *</label>
+                                <input type="text" id="name" name="name" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Your Email *</label>
+                                <input type="email" id="email" name="email" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="event-type">Event Type</label>
+                                <select id="event-type" name="event-type" class="form-control">
+                                    <option value="">Select event type</option>
+                                    <option value="wedding">Wedding</option>
+                                    <option value="corporate">Corporate Event</option>
+                                    <option value="conference">Conference</option>
+                                    <option value="social">Social Gathering</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Your Message *</label>
+                                <textarea id="message" name="message" class="form-control" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.348673573929!2d77.218722!3d28.6519!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5e5f12b2c9%3A0x71c4ff12e9b3b3d4!2sNorth%20Delhi%2C%20Delhi%20110006!5e0!3m2!1sen!2sin!4v1634567890123!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy Policy Section -->
+        <section id="privacy" class="page-content" style="display: none;">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Privacy Policy</h1>
+                    <p>Your privacy is important to us. This policy explains how we collect, use, and protect your information.</p>
+                </div>
+            </div>
+            
+            <div class="container">
+                <div class="content-box">
+                    <p><strong>Last Updated:</strong> January 2024</p>
+                    
+                    <p>PEM Hospitality ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, contact us, or engage our services.</p>
+                    
+                    <h2>Information We Collect</h2>
+                    <p>We may collect personal information that you voluntarily provide to us when you:</p>
+                    <ul>
+                        <li>Contact us through our website, email, or phone</li>
+                        <li>Request a quote or proposal for our services</li>
+                        <li>Engage us for hospitality or event management services</li>
+                        <li>Subscribe to our newsletter or updates</li>
+                        <li>Participate in surveys or provide feedback</li>
+                    </ul>
+                    
+                    <p>The personal information we collect may include your name, email address, phone number, company name, event details, billing information, and any other information you choose to provide.</p>
+                    
+                    <h2>How We Use Your Information</h2>
+                    <p>We use the information we collect to:</p>
+                    <ul>
+                        <li>Provide and manage our hospitality services</li>
+                        <li>Communicate with you about your event or inquiry</li>
+                        <li>Process payments and manage billing</li>
+                        <li>Send service-related announcements and updates</li>
+                        <li>Improve our services and customer experience</li>
+                        <li>Comply with legal obligations and regulatory requirements</li>
+                    </ul>
+                    
+                    <h2>Information Sharing and Disclosure</h2>
+                    <p>We do not sell, trade, or otherwise transfer your personal information to outside parties except in the following circumstances:</p>
+                    <ul>
+                        <li>To trusted third-party service providers who assist us in operating our business, conducting our services, or serving our clients, provided they agree to keep this information confidential</li>
+                        <li>When required by law or to respond to legal process</li>
+                        <li>To protect the rights, property, or safety of PEM Hospitality, our clients, or others</li>
+                        <li>With your explicit consent for specific purposes</li>
+                    </ul>
+                    
+                    <h2>Data Security</h2>
+                    <p>We implement appropriate technical and organizational security measures designed to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.</p>
+                    
+                    <h2>Your Rights</h2>
+                    <p>Depending on your location, you may have certain rights regarding your personal information, including:</p>
+                    <ul>
+                        <li>The right to access the personal information we hold about you</li>
+                        <li>The right to request correction of inaccurate or incomplete information</li>
+                        <li>The right to request deletion of your personal information in certain circumstances</li>
+                        <li>The right to withdraw consent for marketing communications at any time</li>
+                    </ul>
+                    <p>To exercise these rights, please contact us using the information provided in the Contact section.</p>
+                    
+                    <h2>Changes to This Privacy Policy</h2>
+                    <p>We may update this Privacy Policy from time to time to reflect changes in our practices or for other operational, legal, or regulatory reasons. We will notify you of any material changes by posting the new Privacy Policy on this page and updating the "Last Updated" date.</p>
+                    
+                    <h2>Contact Us</h2>
+                    <p>If you have any questions or concerns about this Privacy Policy or our data practices, please contact us:</p>
+                    <p><strong>PEM Hospitality</strong><br>
+                    SECOND FLOOR, 4420/21 GALI LOTAN JAT,<br>
+                    PAHARI DHIRAJ, North Delhi, Delhi, 110006<br>
+                    Phone: +91 88009 85610<br>
+                    Email: info.professionalevents@gmail.com</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Terms & Conditions Section -->
+        <section id="terms" class="page-content" style="display: none;">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Terms and Conditions</h1>
+                    <p>Please read these terms carefully before using our website or engaging our services.</p>
+                </div>
+            </div>
+            
+            <div class="container">
+                <div class="content-box">
+                    <p><strong>Last Updated:</strong> January 2024</p>
+                    
+                    <p>Welcome to PEM Hospitality. These Terms and Conditions govern your use of our website and your engagement with our hospitality services. By accessing or using our website or engaging our services, you agree to be bound by these Terms and Conditions.</p>
+                    
+                    <h2>About Our Company</h2>
+                    <p>PEM Hospitality is a professional hospitality and event management service provider based in Delhi, India. We specialize in guest coordination, event logistics, RSVP management, and comprehensive hospitality services for weddings, corporate events, and VIP gatherings.</p>
+                    
+                    <h2>Services Provided</h2>
+                    <p>Our services include but are not limited to:</p>
+                    <ul>
+                        <li>RSVP Management and guest coordination</li>
+                        <li>Shadow services and personal assistance</li>
+                        <li>Check-in and arrival management</li>
+                        <li>Hamper placement and gift management</li>
+                        <li>Luggage handling and management</li>
+                        <li>Event logistics and operational coordination</li>
+                        <li>VIP guest services and protocol management</li>
+                    </ul>
+                    
+                    <h2>Service Engagement</h2>
+                    <p>When you engage PEM Hospitality for services:</p>
+                    <ul>
+                        <li>All services are subject to availability and prior confirmation</li>
+                        <li>A formal service agreement or contract will be provided outlining scope, timelines, and fees</li>
+                        <li>Deposit requirements and payment schedules will be specified in the service agreement</li>
+                        <li>Cancellation policies and terms will be detailed in the service agreement</li>
+                        <li>We maintain confidentiality regarding client information and event details</li>
+                    </ul>
+                    
+                    <h2>Payment Terms</h2>
+                    <p>Our standard payment terms include:</p>
+                    <ul>
+                        <li>An initial deposit to confirm services (typically 30-50% of total fee)</li>
+                        <li>Progress payments as outlined in the service agreement</li>
+                        <li>Final payment due prior to or on the event date</li>
+                        <li>Additional costs for changes or additions to agreed services</li>
+                        <li>All payments are non-refundable except as specified in the service agreement</li>
+                    </ul>
+                    
+                    <h2>Cancellation Policy</h2>
+                    <p>Cancellation terms will be specified in your service agreement. Generally:</p>
+                    <ul>
+                        <li>Cancellations made 30+ days before the event may be eligible for partial refund</li>
+                        <li>Cancellations within 30 days of the event typically incur full charges</li>
+                        <li>Any third-party costs incurred on your behalf will be charged regardless of cancellation</li>
+                        <li>Force majeure events may be subject to special consideration</li>
+                    </ul>
+                    
+                    <h2>Client Responsibilities</h2>
+                    <p>When engaging our services, you agree to:</p>
+                    <ul>
+                        <li>Provide accurate and complete information about your event requirements</li>
+                        <li>Make timely decisions and provide necessary approvals</li>
+                        <li>Adhere to agreed payment schedules</li>
+                        <li>Provide access to event venues and necessary permissions</li>
+                        <li>Ensure adequate insurance coverage for your event</li>
+                    </ul>
+                    
+                    <h2>Limitation of Liability</h2>
+                    <p>PEM Hospitality will not be liable for any indirect, special, or consequential damages arising from our services, including but not limited to loss of profits, business interruption, or loss of information. Our total liability for any claim shall not exceed the total fees paid for our services.</p>
+                    
+                    <h2>Intellectual Property</h2>
+                    <p>All content on this website, including text, graphics, logos, and images, is the property of PEM Hospitality or its content suppliers and is protected by copyright and trademark laws. You may not reproduce, distribute, or use any content without our prior written permission.</p>
+                    
+                    <h2>Changes to These Terms</h2>
+                    <p>We reserve the right to modify these Terms at any time. Changes will be effective immediately upon posting on our website. Your continued use of our website or services after changes constitutes acceptance of the modified terms.</p>
+                    
+                    <h2>Governing Law</h2>
+                    <p>These Terms shall be governed by and construed in accordance with the laws of India. Any disputes relating to these Terms will be subject to the exclusive jurisdiction of the courts of Delhi.</p>
+                    
+                    <h2>Contact Information</h2>
+                    <p>If you have any questions about these Terms and Conditions, please contact us:</p>
+                    <p><strong>PEM Hospitality</strong><br>
+                    SECOND FLOOR, 4420/21 GALI LOTAN JAT,<br>
+                    PAHARI DHIRAJ, North Delhi, Delhi, 110006<br>
+                    Phone: +91 88009 85610<br>
+                    Email: info.professionalevents@gmail.com</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>PEM Hospitality</h3>
+                    <p>Professional hospitality and event management services specializing in guest coordination, logistics, and VIP services for weddings, corporate events, and special occasions.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <ul>
+                            <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                            <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                            <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                            <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                            <li><a href="#privacy"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                            <li><a href="#terms"><i class="fas fa-chevron-right"></i> Terms & Conditions</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="footer-links">
+                        <ul>
+                            <li><a href="https://maps.google.com/?q=SECOND+FLOOR+4420/21+GALI+LOTAN+JAT+PAHARI+DHIRAJ+North+Delhi+Delhi+110006" target="_blank"><i class="fas fa-map-marker-alt"></i> North Delhi, Delhi 110006</a></li>
+                            <li><a href="tel:8800985610"><i class="fas fa-phone"></i> +91 88009 85610</a></li>
+                            <li><a href="mailto:info.professionalevents@gmail.com"><i class="fas fa-envelope"></i> info.professionalevents@gmail.com</a></li>
+                            <li><a href="#"><i class="fas fa-clock"></i> Mon-Sun: 8AM-10PM</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; <span id="currentYear"></span> PEM Hospitality. All Rights Reserved. | GSTIN: <span id="gstPlaceholder">Provided upon request</span></p>
+                <p>Professional Event Management & Hospitality Services | <a href="#privacy">Privacy Policy</a> | <a href="#terms">Terms & Conditions</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Set current year in copyright
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-bars');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Navigation handling
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                
+                // Update active nav link
+                document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Hide all page sections
+                document.querySelectorAll('#privacy, #terms').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show all main sections
+                document.querySelectorAll('#home, #services, #about, #contact').forEach(section => {
+                    section.style.display = 'block';
+                });
+                
+                // Show target section if it's a page
+                if (targetSection && (targetId === 'privacy' || targetId === 'terms')) {
+                    targetSection.style.display = 'block';
+                    // Hide main sections when showing page content
+                    document.querySelectorAll('#home, #services, #about, #contact').forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    window.scrollTo(0, 0);
+                } else if (targetSection) {
+                    // Scroll to section for home, services, about, contact
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                }
+                
+                // Close mobile menu if open
+                if (window.innerWidth <= 768) {
+                    document.getElementById('mainNav').classList.remove('active');
+                    document.querySelector('#mobileMenuBtn i').classList.remove('fa-times');
+                    document.querySelector('#mobileMenuBtn i').classList.add('fa-bars');
+                }
+            });
+        });
+        
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const eventType = document.getElementById('event-type').value;
+            
+            // In a real implementation, you would send this data to a server
+            // For this example, we'll just show a success message
+            let message = `Thank you, ${name}! Your inquiry has been received.`;
+            if (eventType) {
+                message += ` We'll contact you about your ${eventType} event`;
+            }
+            message += ` at ${phone} or ${email} within 24 hours.`;
+            
+            alert(message);
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show all main sections by default
+            document.querySelectorAll('#home, #services, #about, #contact').forEach(section => {
+                section.style.display = 'block';
+            });
+            
+            // Hide privacy and terms sections initially
+            document.querySelectorAll('#privacy, #terms').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Set active nav link based on current hash
+            const hash = window.location.hash.substring(1) || 'home';
+            const activeLink = document.querySelector(`nav a[href="#${hash}"]`);
+            
+            if (activeLink) {
+                document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+                activeLink.classList.add('active');
+                
+                // Handle showing the corresponding section
+                if (hash === 'privacy' || hash === 'terms') {
+                    document.getElementById(hash).style.display = 'block';
+                    // Hide main sections when showing page content
+                    document.querySelectorAll('#home, #services, #about, #contact').forEach(section => {
+                        section.style.display = 'none';
+                    });
+                }
+            }
+        });
+        
+        // Handle browser back/forward buttons
+        window.addEventListener('hashchange', function() {
+            const hash = window.location.hash.substring(1) || 'home';
+            const activeLink = document.querySelector(`nav a[href="#${hash}"]`);
+            
+            if (activeLink) {
+                document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+                activeLink.classList.add('active');
+                
+                // Hide all page sections
+                document.querySelectorAll('#privacy, #terms').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show all main sections
+                document.querySelectorAll('#home, #services, #about, #contact').forEach(section => {
+                    section.style.display = 'block';
+                });
+                
+                // Show target section if it's a page
+                if (hash === 'privacy' || hash === 'terms') {
+                    document.getElementById(hash).style.display = 'block';
+                    // Hide main sections when showing page content
+                    document.querySelectorAll('#home, #services, #about, #contact').forEach(section => {
+                        section.style.display = 'none';
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
